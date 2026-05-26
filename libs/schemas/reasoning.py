@@ -16,6 +16,7 @@ class ReasoningResult(BaseModel):
     alert_id:       Optional[str]                    = None
 
     @computed_field
+    @property
     def confidence_tier(self) -> Literal["high", "medium", "low"]:
         if self.confidence >= 0.75:
             return "high"
@@ -24,6 +25,7 @@ class ReasoningResult(BaseModel):
         return "low"
 
     @computed_field
+    @property
     def is_actionable(self) -> bool:
         return self.label == "Suspicious" and self.confidence >= 0.65
 
@@ -32,4 +34,3 @@ class GroundingResult(BaseModel):
     grounded:        bool
     invented_label:  Optional[str] = None
     checked_caption: str           = ""
-
